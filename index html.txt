@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>검사구 점검 가이드</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f3f4f6; color: #111; }
+    header { background: #111827; color: #fff; padding: 14px 16px; position: sticky; top: 0; }
+    .bar { display: flex; gap: 8px; margin-top: 10px; }
+    button { border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+    button.on { background: #2563eb; color: #fff; }
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .gallery img { width: 100%; border-radius: 8px; display: block; margin-bottom: 10px; }
+    ol { padding-left: 20px; line-height: 1.65; margin: 12px 0 0; }
+    .warn { margin-top: 12px; padding: 10px 12px; border-left: 4px solid #dc2626; background: #fef2f2; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="title" style="font-size:18px;font-weight:700;"></div>
+    <div class="bar">
+      <button id="b-ko" onclick="setLang('ko')">한국어</button>
+      <button id="b-zh" onclick="setLang('zh')">中文</button>
+      <button id="b-ru" onclick="setLang('ru')">Русский</button>
+    </div>
+  </header>
+  <main>
+    <div class="card">
+      <div class="gallery">
+        <img src="./jig1.png" alt="Inspection Jig 1" />
+        <img src="./jig2.png" alt="Inspection Jig 2" />
+        <img src="./jig3.png" alt="Inspection Jig 3" />
+        <img src="./jig4.png" alt="Inspection Jig 4" />
+        <img src="./jig5.png" alt="Inspection Jig 5" />
+      </div>
+      <ol id="list"></ol>
+      <div class="warn" id="warn"></div>
+    </div>
+  </main>
+  <script>
+    const T = {
+      ko: {
+        title: "검사구 점검 가이드 (Rev.01)",
+        steps: [
+          "로케이팅 핀·기준면의 이물질, 스패터, 오일을 제거합니다.",
+          "모재를 클램프 방향에 맞춰 안착시키고 들뜸 여부를 확인합니다.",
+          "게이지/핀 체결 상태를 확인 후 OK/NG를 판정합니다."
+        ],
+        warn: "이상 발생 시 즉시 작업을 멈추고 반장·품질팀에 보고하세요."
+      },
+      zh: {
+        title: "检具点检指南 (Rev.01)",
+        steps: [
+          "清除定位销和基准面上的异物、焊渣与油污。",
+          "按夹紧方向放入工件，确认无浮起。",
+          "确认量规/销规配合状态后判定OK/NG。"
+        ],
+        warn: "发现异常请立即停机并报告班长与品质部门。"
+      },
+      ru: {
+        title: "Инструкция по проверке кондуктора (Rev.01)",
+        steps: [
+          "Удалите загрязнения, брызги и масло со штифтов и базовых плоскостей.",
+          "Установите деталь по направлению зажима и проверьте отсутствие зазора.",
+          "Проверьте установку калибров/штифтов и зафиксируйте OK/NG."
+        ],
+        warn: "При отклонении остановите работу и сообщите мастеру и в отдел качества."
+      }
+    };
+    function setLang(l) {
+      const d = T[l] || T.ko;
+      document.getElementById("title").textContent = d.title;
+      document.getElementById("list").innerHTML = d.steps.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("warn").textContent = d.warn;
+      ["ko","zh","ru"].forEach(k => document.getElementById("b-"+k).classList.toggle("on", k===l));
+    }
+    const lang = (navigator.language || "ko").slice(0,2);
+    setLang(["ko","zh","ru"].includes(lang) ? lang : "ko");
+  </script>
+</body>
+</html>
